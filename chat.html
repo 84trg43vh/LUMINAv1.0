@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - LUMINA</title>
+    <link rel="stylesheet" href="chat.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase App -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <!-- Firebase Authentication -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <!-- Firebase Firestore -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <div class="led-line"></div>
+    
+    <div class="chat-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="user-profile" id="user-profile-btn">
+                    <div class="avatar" id="user-avatar">
+                        <span id="avatar-text">U</span>
+                        <div class="status-indicator online"></div>
+                    </div>
+                    <div class="user-info">
+                        <h3 id="username-display">Usuário</h3>
+                        <span class="virtual-number" id="virtual-number">+LUX00000</span>
+                    </div>
+                </div>
+                <button class="sidebar-toggle" id="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="search-container">
+                <input type="text" placeholder="Pesquisar..." class="search-input" id="search-input">
+                <i class="fas fa-search"></i>
+            </div>
+
+            <div class="sidebar-tabs">
+                <button class="tab-btn active" data-tab="chats">Conversas</button>
+                <button class="tab-btn" data-tab="friends">Amigos</button>
+                <button class="tab-btn" data-tab="groups">Grupos</button>
+            </div>
+
+            <div class="tab-content">
+                <div class="tab-pane active" id="chats-pane">
+                    <div class="chat-list" id="chat-list">
+                        <div class="no-chats">Nenhuma conversa iniciada</div>
+                    </div>
+                </div>
+                
+                <div class="tab-pane" id="friends-pane">
+                    <div class="friends-list" id="friends-list">
+                        <div class="no-friends">Você ainda não tem amigos</div>
+                    </div>
+                    <button class="add-friend-btn" id="add-friend-btn">
+                        <i class="fas fa-user-plus"></i> Adicionar amigo
+                    </button>
+                </div>
+                
+                <div class="tab-pane" id="groups-pane">
+                    <div class="groups-list" id="groups-list">
+                        <div class="no-groups">Você não participa de grupos</div>
+                    </div>
+                    <button class="create-group-btn" id="create-group-btn">
+                        <i class="fas fa-plus"></i> Criar Grupo
+                    </button>
+                </div>
+            </div>
+
+            <div class="online-users">
+                <h4>Online Agora <span class="online-count">(0)</span></h4>
+                <div class="online-list" id="online-list">
+                    <div class="no-online">Nenhum usuário online</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Área principal do chat -->
+        <div class="chat-main">
+            <div class="chat-header">
+                <div class="chat-partner-info">
+                    <div class="partner-avatar" id="partner-avatar">
+                        <span id="partner-avatar-text">L</span>
+                    </div>
+                    <div>
+                        <h3 id="chat-partner-name">LUMINA Chat</h3>
+                        <span class="typing-indicator" id="typing-indicator"></span>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button class="action-btn" id="user-search-btn"><i class="fas fa-search"></i></button>
+                    <button class="action-btn" id="call-btn"><i class="fas fa-phone"></i></button>
+                    <button class="action-btn" id="video-call-btn"><i class="fas fa-video"></i></button>
+                    <button class="action-btn" id="info-btn"><i class="fas fa-info-circle"></i></button>
+                </div>
+            </div>
+
+            <div class="messages-container" id="messages-container">
+                <div class="welcome-message">
+                    <div class="welcome-logo">
+                        <div class="logo-diamond"></div>
+                        <span>LUMINA</span>
+                    </div>
+                    <h2>Bem-vindo ao LUMINA Chat</h2>
+                    <p>Comece uma conversa para enviar mensagens</p>
+                </div>
+            </div>
+
+            <div class="message-input-container">
+                <div class="input-led"></div>
+                <div class="message-input-wrapper">
+                    <button class="emoji-btn" id="emoji-btn"><i class="far fa-smile"></i></button>
+                    <input type="text" placeholder="Digite sua mensagem..." id="message-input">
+                    <button class="send-btn" id="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel de perfil do usuário -->
+        <div class="profile-panel" id="profile-panel">
+            <div class="profile-header">
+                <h3>Meu Perfil</h3>
+                <button class="close-panel" id="close-profile-panel">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="profile-content">
+                <div class="profile-avatar">
+                    <div class="avatar-large" id="profile-avatar">
+                        <span id="profile-avatar-text">U</span>
+                    </div>
+                    <button class="change-avatar-btn" id="change-avatar-btn">Alterar Avatar</button>
+                </div>
+                
+                <div class="profile-info">
+                    <div class="info-item">
+                        <label>Nome de usuário</label>
+                        <div class="username-display">
+                            <span id="profile-username">usuário</span>
+                            <button class="edit-btn" id="edit-username-btn">
+                                <i class="fas fa-pencil-alt"></i>
+                            </button>
+                        </div>
+                        <div class="username-edit" id="username-edit">
+                            <input type="text" id="username-input" maxlength="20" placeholder="Novo nome de usuário">
+                            <div class="edit-buttons">
+                                <button class="save-btn" id="save-username-btn">Salvar</button>
+                                <button class="cancel-btn" id="cancel-username-btn">Cancelar</button>
+                            </div>
+                        </div>
+                        <div class="username-stats">
+                            <span id="username-changes">Alterações restantes: 7/7</span>
+                            <span id="username-cooldown">Próxima alteração: disponível</span>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <label>Número virtual</label>
+                        <span class="virtual-number-large">+LUX<span id="profile-virtual-number">00000</span></span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <label>Email</label>
+                        <span id="profile-email">usuario@email.com</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <label>Data de registro</label>
+                        <span id="profile-join-date">01/01/2023</span>
+                    </div>
+                </div>
+                
+                <div class="profile-actions">
+                    <button class="profile-action-btn" id="manage-friends-btn">
+                        <i class="fas fa-user-friends"></i> Gerenciar Amigos
+                    </button>
+                    <button class="profile-action-btn" id="my-groups-btn">
+                        <i class="fas fa-users"></i> Meus Grupos
+                    </button>
+                    <button class="profile-action-btn" id="settings-btn">
+                        <i class="fas fa-cog"></i> Configurações
+                    </button>
+                    <button class="profile-action-btn logout-btn" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para criar grupo -->
+        <div class="modal" id="create-group-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Criar Novo Grupo</h3>
+                    <button class="close-modal" id="close-group-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <label for="group-name">Nome do Grupo</label>
+                        <input type="text" id="group-name" placeholder="Digite o nome do grupo">
+                    </div>
+                    <div class="input-group">
+                        <label>Selecionar Membros</label>
+                        <div class="friends-selector" id="friends-selector">
+                            <div class="no-friends-selector">Você não tem amigos para adicionar</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="cancel-group-btn">Cancelar</button>
+                    <button class="btn btn-primary" id="create-group-confirm-btn">Criar Grupo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para adicionar amigo -->
+        <div class="modal" id="add-friend-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Adicionar Amigo</h3>
+                    <button class="close-modal" id="close-friend-modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <label for="friend-virtual-number">Número Virtual do Amigo</label>
+                        <input type="text" id="friend-virtual-number" placeholder="+LUX00000">
+                    </div>
+                    <div class="virtual-number-help">
+                        <i class="fas fa-info-circle"></i>
+                        Peça o número virtual +LUX do seu amigo para adicioná-lo
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="cancel-friend-btn">Cancelar</button>
+                    <button class="btn btn-primary" id="add-friend-confirm-btn">Adicionar Amigo</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading overlay -->
+        <div class="loading-overlay" id="loading-overlay">
+            <div class="loading-spinner"></div>
+            <p>Carregando...</p>
+        </div>
+    </div>
+
+    <script type="module" src="chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - LUMINA</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Firebase App (o core do Firebase) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <!-- Firebase Authentication -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <div class="led-line"></div>
+    
+    <div class="login-container">
+        <div class="logo">
+            <span class="logo-text">LUMINA</span>
+            <div class="diamond"></div>
+        </div>
+
+        <h2>Entre na sua conta</h2>
+        
+        <form id="login-form">
+            <div class="input-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" required placeholder="seu@email.com">
+            </div>
+            
+            <div class="input-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" required placeholder="Sua senha">
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Entrar</button>
+        </form>
+        
+        <div class="separator">
+            <span>ou</span>
+        </div>
+        
+        <button class="btn btn-google" id="google-login">
+            <i class="fab fa-google"></i>
+            Entrar com Google
+        </button>
+        
+        <div class="links">
+            <a href="#">Criar uma conta</a>
+            <a href="#">Esqueci minha senha</a>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <span id="notification-text"></span>
+    </div>
+
+    <script type="module" src="login.js"></script>
+</body>
+</html>
